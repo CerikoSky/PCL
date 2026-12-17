@@ -183,8 +183,9 @@ Public Class MyCard
         Dim AbsDelta = Math.Abs(Delta)
 
         If AbsDelta <= 800 Then
-            '短距离，直接使用 150ms 的缓动动画
-            AnimList.Add(AaHeight(Me, Delta, 150,, New AniEaseOutFluent(AniEasePower.ExtraStrong)))
+            '短距离，展开时长随高度变化
+            Dim ShortTime As Integer = If(Delta > 0, (Math.Sqrt(AbsDelta) * 22).Clamp(120, 500), 150)
+            AnimList.Add(AaHeight(Me, Delta, ShortTime,, New AniEaseOutFluent(AniEasePower.ExtraStrong)))
         Else
             Dim EaseLength As Integer, EaseTime As Integer
             Dim InitSpeed As Integer '到达缓动区前的初速度
